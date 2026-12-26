@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Disc Golf Tournaments</title>
+<meta name="description" content="Disc golf tournaments with their YouTube coverage, round by round.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap">
+ <div class="intro">
+  <a class="home" href="#season">Disc Golf Tournaments</a>
+  <h1 id="title"></h1><p id="lede"></p>
+  <label id="findbox"><span>Find a tournament, player or channel</span><input id="find" type="search" autocomplete="off" placeholder="Try Worlds, or a player's surname"></label>
+ </div>
+ <svg id="basket" viewBox="0 0 360 330" aria-hidden="true"></svg>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap">
+ <p>All videos are hosted on YouTube and belong to the channels that made them. This site only points to them. No scores or winners are shown here, though video pictures and titles come from the channels.</p>
+ <p><span id="updated"></span> <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> <a href="https://policies.google.com/privacy">Google Privacy Policy</a></p>
+</div></footer>
+<dialog id="player" aria-label="Video player"><div id="frame"></div><div class="bar"><strong id="ptitle"></strong><a id="pout" target="_blank" rel="noopener">Open on YouTube</a><button id="pclose" type="button">Close</button></div></dialog>
+<script src="config.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
