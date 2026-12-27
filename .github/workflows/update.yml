@@ -2,7 +2,8 @@ name: Update site
 
 on:
   schedule:
-    - cron: '23 4 * * *' # every day, 04:23 UTC
+    # Four times a day, because GitHub sometimes starts scheduled jobs hours late or skips them.
+    - cron: '23 4,10,16,22 * * *' # UTC
   push:
     branches: [main]
   workflow_dispatch:
