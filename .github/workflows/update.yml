@@ -34,7 +34,18 @@ jobs:
         run: node scripts/collect.mjs
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-      - run: node scripts/build.mjs
+      # The lists of all players' and creators' videos are kept between runs, because fetching
+      # everything each time would use up the daily limit. Without a saved copy it starts afresh.
+      - uses: actions/cache@v6
+        with:
+          path: data/people.json
+          key: people-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: people-
+      - name: Fetch players, creators and tutorials
+        run: node scripts/collect-people.mjs && node scripts/collect-tutorials.mjs
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - run: node scripts/build.mjs && node scripts/build-people.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
