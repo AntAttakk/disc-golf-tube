@@ -17,11 +17,11 @@ discmania-challenge|Discmania Challenge|2026-08-07|2026-08-09|Indianola, Iowa|Pr
 preserve-doubles|Preserve Doubles Championship|2026-08-14|2026-08-16|Clearwater, Minnesota|Pro Tour|doubles championship,preserve
 pro-worlds|PDGA Pro World Championships|2026-08-26|2026-08-30|Milford, Michigan|Major|pro worlds,pro world championship
 idlewild|LWS Open at Idlewild|2026-09-04|2026-09-06|Burlington, Kentucky|Pro Tour|idlewild
-green-mountain|Green Mountain Championship|2026-09-17|2026-09-20|Jeffersonville, Vermont|Playoffs|green mountain,gmc
-mvp-open|MVP Open x OTB|2026-09-24|2026-09-27|Leicester, Massachusetts|Playoffs|mvp open
+green-mountain|Green Mountain Championship|2026-09-17|2026-09-20|Jeffersonville, Vermont|Pro Tour|green mountain,gmc
+mvp-open|MVP Open x OTB|2026-09-24|2026-09-27|Leicester, Massachusetts|Pro Tour|mvp open
 usdgc|U.S. Disc Golf Championship|2026-10-08|2026-10-11|Rock Hill, South Carolina|Major|usdgc,united states disc golf championship
 throw-pink|Throw Pink Women's Championship|2026-10-08|2026-10-11|Rock Hill, South Carolina|Major|throw pink
-powerball-cup|Powerball Cup|2026-10-15|2026-10-18|Lynchburg, Virginia|Playoffs|powerball
+powerball-cup|Powerball Cup|2026-10-15|2026-10-18|Lynchburg, Virginia|Pro Tour|powerball
 waco|Waco|2026-05-01|2026-05-03|Waco, Texas|JomezPro Series|waco
 cascade-challenge|Cascade Challenge|2026-05-29|2026-05-31|Shelton, Washington|JomezPro Series|cascade
 champions-landing|Champions Landing Open|2026-07-24|2026-07-26|Emporia, Kansas|JomezPro Series|champions landing

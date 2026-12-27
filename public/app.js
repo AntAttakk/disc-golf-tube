@@ -3,10 +3,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const { year, events, updated } = window.SEASON;
 const thumb = v => window.CONFIG.thumbs.replace('{id}', v.id);
-const total = events.reduce((n, e) => n + e.videos.length, 0);
 const KINDS = ['Full round', 'Rewatch', 'Front 9', 'Back 9', 'Nine holes', 'Highlights', 'Best shots'];
 const DIV = { MPO: 'Open (MPO)', FPO: 'Women (FPO)' };
-const TIERS = ['Big', 'All', 'Major', 'Playoffs', 'Pro Tour', 'JomezPro Series', 'Other'];
+const TIERS = ['All', 'Big', 'Major', 'Pro Tour', 'JomezPro Series', 'Other'];
 const TIER_LABEL = { Big: 'Tour and majors', All: 'Everything', Major: 'Majors', Other: 'Smaller events' };
 let tier = 'Big', division = 'All';
 
@@ -18,7 +17,7 @@ const when = e => {
 };
 const length = d => {
   const [, h = 0, m = 0] = /^PT(?:(\d+)H)?(?:(\d+)M)?/.exec(d ?? '') ?? [];
-  return [+h && `${h} h`, +m && `${m} min`].filter(Boolean).join(' ');
+  return [+h && `${h}\u00a0h`, +m && `${m}\u00a0min`].filter(Boolean).join('\u00a0');
 };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 // A first-round picture, so the cover doesn't hint at who was in contention at the end.
@@ -29,21 +28,22 @@ const roundName = r => r === 'Final' ? 'Final round' : r ? `Round ${r}` : '';
 const card = (v, e) => `<a class="v" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-id="${esc(v.id)}">
  <img loading="lazy" src="${esc(thumb(v))}" alt=""><span><strong>${e ? esc(e.name) + ': ' + esc([DIV[v.division] ?? v.division, roundName(v.round), v.kind.toLowerCase()].filter(Boolean).join(', ')) : esc(v.kind)}</strong>
  <p>${esc([v.channel, length(v.duration)].filter(Boolean).join(', '))}</p>${v.players?.length ? `<p>${esc(v.players.join(', '))}</p>` : ''}</span></a>`;
-const chips = (names, on, label) => `<div class="chips" role="group">${names.map(n => `<button type="button" data-chip="${esc(n)}" aria-pressed="${n === on}">${esc(label[n] ?? n)}</button>`).join('')}</div>`;
+
+const buttons = (names, on, label) => names.map(n => `<button type="button" data-chip="${esc(n)}" aria-pressed="${n === on}">${esc(label[n] ?? n)}</button>`).join('');
+const chips = (names, on, label) => `<div class="chips" role="group">${buttons(names, on, label)}</div>`;
+const filters = on => { $('filters').innerHTML = buttons(TIERS.filter(t => t === 'All' || t === 'Big' || events.some(e => e.tier === t)), on, TIER_LABEL); };
 
 function season() {
-  $('title').textContent = `Watch the ${year} season, round by round`;
-  $('lede').textContent = `${events.length} tournaments and ${total} videos from YouTube, sorted by event. Pick a tournament, then a round.`;
+  $('title').textContent = `${year} season`;
+  $('lede').textContent = '';
   const shown = events.filter(e => tier === 'All' || e.tier === tier || (tier === 'Big' && e.tier !== 'Other'));
   const months = new Map();
   for (const e of shown) {
-    const d = e.start ?? e.seen, m = d ? day(d, { month: 'long', year: 'numeric' }) : 'Date not known';
+    const d = e.start ?? e.seen, m = d ? day(d, { month: 'long' }) : 'Date not known';
     months.set(m, [...(months.get(m) ?? []), e]);
   }
-  $('main').innerHTML = chips(TIERS.filter(t => t === 'All' || t === 'Big' || events.some(e => e.tier === t)), tier, TIER_LABEL) +
-    [...months].map(([m, list]) => `<h2>${m}</h2><div class="events">${list.map(e => `<a class="${esc(e.tier.split(' ')[0])}" href="#${esc(e.slug)}">
-     <img loading="lazy" src="${esc(thumb(cover(e)))}" alt=""><h3>${esc(e.name)}</h3><p>${esc([when(e), e.place].filter(Boolean).join(', '))}</p>
-     <p><span class="tier">${esc(e.tier === 'Other' ? 'Smaller event' : e.tier)}</span> ${plural(e.videos.length, 'video')}</p></a>`).join('')}</div>`).join('');
+  $('main').innerHTML = [...months].map(([m, list]) => `<section class="month"><h2>${m}</h2><div class="events">${list.map(e => `<a href="#${esc(e.slug)}">
+     <img loading="lazy" src="${esc(thumb(cover(e)))}" alt=""><div><h3>${esc(e.name)}</h3><p>${[when(e), e.place].filter(Boolean).map(esc).join('<br>')}</p></div></a>`).join('')}</div></section>`).join('');
 }
 
 function tournament(e) {
@@ -79,12 +79,12 @@ function search(q) {
 }
 
 function draw() {
-  const q = $('find').value.trim();
-  if (q) { document.body.className = 'event'; return search(q); }
-  const e = events.find(e => '#' + e.slug === location.hash);
-  e ? tournament(e) : season();
-  document.body.className = e ? 'event' : '';
-  document.title = e ? `${e.name} – Disc Golf Tournaments` : 'Disc Golf Tournaments';
+  const q = $('find').value.trim(), e = events.find(e => '#' + e.slug === location.hash);
+  // Searching keeps the layout of the page it started from, so the search box stays put.
+  document.body.className = e ? 'event' : 'season';
+  filters(q ? null : tier);
+  if (q) search(q); else if (e) tournament(e); else season();
+  document.title = e && !q ? `${e.name} – DiscGolfTube` : 'DiscGolfTube';
 }
 addEventListener('hashchange', () => { $('find').value = ''; draw(); scrollTo(0, 0); });
 $('find').addEventListener('input', draw);
@@ -92,9 +92,10 @@ document.addEventListener('click', ev => {
   if (ev.target.closest('a[href="#season"]') && $('find').value) { $('find').value = ''; draw(); }
   const chip = ev.target.closest('[data-chip]');
   if (chip) {
-    if (events.some(e => '#' + e.slug === location.hash)) division = chip.dataset.chip; else tier = chip.dataset.chip;
+    const group = chip.closest('#filters') ? '#filters' : '#main';
+    if (group === '#filters') { tier = chip.dataset.chip; $('find').value = ''; } else division = chip.dataset.chip;
     draw();
-    document.querySelector(`[data-chip="${chip.dataset.chip}"]`)?.focus();
+    document.querySelector(`${group} [data-chip="${chip.dataset.chip}"]`)?.focus();
   }
   const a = ev.target.closest('.v');
   if (!a || window.CONFIG.player !== 'embed' || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
@@ -111,14 +112,5 @@ $('pclose').addEventListener('click', () => $('player').close());
 $('player').addEventListener('close', () => $('frame').replaceChildren());
 $('updated').textContent = `Video list updated ${new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
 
-// The basket: yellow-band target, hanging chains, a cage, and a disc on its way in.
-const chain = (x1, y1, x2, y2, sag, c) => `<path d="M${x1} ${y1}Q${(x1 + x2) / 2 + sag} ${(y1 + y2) / 2 + 26} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="9 4" stroke-linecap="round"/>`;
-let s = `<circle cx="215" cy="180" r="140" fill="#ffda63"/><rect x="206" y="20" width="18" height="320" fill="#5d626e"/><rect x="206" y="20" width="6" height="320" fill="#9aa0ad"/>`;
-for (let i = 0; i <= 10; i++) s += chain(125 + i * 18, 62, 190 + i * 5, 206, (i - 5) * 5, i % 2 ? '#6b707c' : '#3c404a');
-s += `<path d="M110 34h210l-6 34H116z" fill="#1737c9"/><path d="M110 34h210l-2 9H112z" fill="#4c68ec"/>`;
-for (let i = 0; i <= 12; i++) s += `<path d="M${105 + i * 18.4} 228L${122 + i * 15.6} 290" stroke="#15161c" stroke-width="4"/>`;
-s += `<path d="M98 222h234v10H98zM116 284h198v10H116z" fill="#15161c"/>
-<g transform="rotate(-14 62 130)"><ellipse cx="62" cy="136" rx="56" ry="15" fill="#a81f12"/><ellipse cx="62" cy="129" rx="56" ry="15" fill="#e8442f"/><ellipse cx="60" cy="126" rx="38" ry="8" fill="#ff7a62"/></g>`;
-$('basket').innerHTML = s;
 draw();
 }
