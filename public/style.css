@@ -15,7 +15,7 @@ h1{font-size:clamp(36px,6vw,60px);margin-top:14px}#lede{max-width:46ch;margin:12
 #findbox{display:block;margin-top:22px;max-width:440px;font-weight:600}
 #find{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:2px solid var(--on);border-radius:4px;background:#fff;color:#15161c;font:500 17px Barlow,sans-serif}
 #basket{width:100%;height:100%;min-height:300px;align-self:end}
-main{padding-block:28px 64px}
+main{padding-block:20px 64px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .chips button,.bar button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:none;color:inherit;font:600 16px Barlow,sans-serif;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:#fff}
@@ -36,4 +36,6 @@ footer{background:var(--field);padding-block:20px;font-size:15px}footer a{displa
 dialog{width:min(1100px,96vw);max-width:none;padding:0;border:0;background:#15161c;color:#fff}dialog::backdrop{background:#000c}
 #frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 16px}.bar strong{flex:1 1 240px}.bar a{color:#fff}
 .event #basket{min-height:0;height:260px}
-@media(max-width:720px){header .wrap{grid-template-columns:minmax(0,1fr)}.intro{padding-bottom:0}#basket{min-height:0;height:170px}.event #basket{display:none}.event .intro{padding-bottom:28px}.divs{grid-template-columns:minmax(0,1fr)}}
+.credit{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:24px;font-size:15px;color:var(--soft)}.credit>a{padding:7px 0}.credit p{margin:0;flex:1 1 280px}.credit img{width:auto;height:30px;aspect-ratio:auto;background:none}
+header .plain{display:block}.text p,.text ul{max-width:68ch;margin:0 0 14px}.text li{margin-bottom:8px}.text h2{margin:32px 0 10px}
+@media(max-width:720px){header .wrap{grid-template-columns:minmax(0,1fr)}.intro{padding-bottom:0}#basket{min-height:0;height:170px}.event #basket{display:none}.event .intro,.plain .intro{padding-bottom:28px}.divs{grid-template-columns:minmax(0,1fr)}}
