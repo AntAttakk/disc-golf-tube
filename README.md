@@ -1,4 +1,4 @@
-# Disc Golf Tournaments
+# DiscGolfTube
 
 A website that gathers disc golf tournament coverage from YouTube, sorted by event and round.
 
