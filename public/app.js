@@ -7,7 +7,7 @@ const KINDS = ['Full round', 'Rewatch', 'Front 9', 'Back 9', 'Nine holes', 'High
 const DIV = { MPO: 'Open (MPO)', FPO: 'Women (FPO)' };
 const TIERS = ['All', 'Big', 'Major', 'Pro Tour', 'JomezPro Series', 'Other'];
 const TIER_LABEL = { Big: 'Tour and majors', All: 'Everything', Major: 'Majors', Other: 'Smaller events' };
-let tier = 'Big', division = 'All';
+let tier = 'All', division = 'All';
 
 const day = (s, o) => new Date(s + 'T12:00').toLocaleDateString('en-GB', o);
 const when = e => {
