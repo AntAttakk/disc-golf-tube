@@ -5,7 +5,7 @@ const { year, events, updated } = window.SEASON;
 const thumb = v => window.CONFIG.thumbs.replace('{id}', v.id);
 const KINDS = ['Full round', 'Rewatch', 'Front 9', 'Back 9', 'Nine holes', 'Highlights', 'Best shots'];
 const DIV = { MPO: 'Open (MPO)', FPO: 'Women (FPO)' };
-const TIERS = ['Big', 'All', 'Major', 'Playoffs', 'Pro Tour', 'JomezPro Series', 'Other'];
+const TIERS = ['All', 'Big', 'Major', 'Pro Tour', 'JomezPro Series', 'Other'];
 const TIER_LABEL = { Big: 'Tour and majors', All: 'Everything', Major: 'Majors', Other: 'Smaller events' };
 let tier = 'Big', division = 'All';
 
