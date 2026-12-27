@@ -107,9 +107,25 @@ document.addEventListener('click', ev => {
   f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = v.title;
   f.referrerPolicy = 'strict-origin-when-cross-origin';
   $('frame').replaceChildren(f); $('ptitle').textContent = v.title; $('pout').href = a.href; $('player').showModal();
+  // Browsers allow fullscreen only straight from the click. iPhones don't offer it for a page element:
+  // there the player fills the window, and iOS shows the video fullscreen once it plays.
+  $('frame').requestFullscreen?.().then(() => { if (!$('player').open) document.exitFullscreen(); }, () => {});
 });
-$('pclose').addEventListener('click', () => $('player').close());
-$('player').addEventListener('close', () => $('frame').replaceChildren());
+const closePlayer = () => {
+  $('player').close();
+  $('frame').replaceChildren();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+};
+$('pclose').addEventListener('click', closePlayer);
+$('player').addEventListener('close', closePlayer);
+// Leaving fullscreen goes back to the list. The fullscreen button inside YouTube's player can't know that
+// the page is already fullscreen, so pressing it makes the iframe the fullscreen element: that means leave too.
+let full = false;
+document.addEventListener('fullscreenchange', () => {
+  const was = full;
+  full = document.fullscreenElement === $('frame');
+  if (was && !full) closePlayer();
+});
 $('updated').textContent = `Video list updated ${new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
 
 draw();
