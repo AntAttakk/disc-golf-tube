@@ -80,10 +80,9 @@ function search(q) {
     : `<p class="none">Nothing matches that. Player names are only known where the channel puts them in the video title.</p>`;
 }
 
-function video(v, e) {
-  $('title').textContent = v.title;
-  $('lede').textContent = [v.channel, length(v.duration)].filter(Boolean).join(', ');
-  $('main').innerHTML = `<p><a href="#${esc(e.slug)}">${esc(e.name)}</a></p><p><a ${onYouTube(v)}>Watch on YouTube</a></p>`;
+// Only the player. YouTube's rules want the privacy policy within reach on every page.
+function video() {
+  $('main').innerHTML = '<a href="#season">DiscGolfTube</a> <a href="privacy.html">Privacy</a>';
 }
 
 // iPhones can't show a page element in fullscreen, and don't let a player start by itself if it was created
@@ -123,9 +122,9 @@ function draw(start = false) {
   const e = events.find(e => e.slug === slug), v = !q && e?.videos.find(v => v.id === id && playable(v));
   unload();
   // Searching keeps the layout of the page it started from, so the search box stays put.
-  document.body.className = v ? 'event video' : e ? 'event' : 'season';
+  document.body.className = v ? 'video' : e ? 'event' : 'season';
   filters(q ? null : tier);
-  if (v) { video(v, e); load(v, start); } else if (q) search(q); else if (e) tournament(e); else season();
+  if (v) { video(); load(v, start); } else if (q) search(q); else if (e) tournament(e); else season();
   document.title = v ? `${v.title} – DiscGolfTube` : e && !q ? `${e.name} – DiscGolfTube` : 'DiscGolfTube';
   const first = !v && document.querySelector('[data-play]');
   if (first) prepare({ id: first.hash.split('/')[1] });
